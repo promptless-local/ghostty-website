@@ -1,0 +1,132 @@
+---
+title: Contributing
+description: How to contribute to the Ghostty website project.
+---
+
+Thank you for your interest in contributing to ghostty.org! This guide covers how to contribute to the website specifically. For contributing to the Ghostty terminal emulator itself, see the [main Ghostty contributing guide](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md).
+
+<Important>
+The Ghostty website has different contributing guidelines than the Ghostty terminal project. Please read this guide carefully.
+</Important>
+
+## Quick Reference
+
+| Contribution Type | What To Do |
+| ----------------- | ---------- |
+| Typo or grammatical error | Open a pull request directly |
+| Website behavioral bug | Open an issue with reproduction steps |
+| New feature or content | Start a discussion first (see below) |
+
+## Reporting Issues
+
+### Website Bugs
+
+If you encounter a bug on the website (broken links, rendering issues, functionality problems), [open an issue](https://github.com/ghostty-org/ghostty-website/issues/new) with:
+
+- The browser you're using
+- Steps to reproduce the bug
+- Expected behavior
+- Actual behavior
+
+### Feature Requests
+
+Feature requests for the website (including new pages or content) should start as a [discussion in the main Ghostty repository](https://github.com/ghostty-org/ghostty/discussions). All feature requests flow through Ghostty discussions as a central point.
+
+Once a feature request is accepted, it will be converted to an issue in the website repository.
+
+<Note>
+Drive-by pull requests for features are discouraged. If you open a PR without previous discussion with a maintainer, you do so at your own risk.
+</Note>
+
+## Submitting Pull Requests
+
+### For Typos and Grammar Fixes
+
+These can be submitted directly as pull requests without prior discussion. No issue is required.
+
+### For Bug Fixes and Features
+
+1. Ensure there's an existing issue or accepted discussion for the change
+2. Fork the repository and create a branch for your changes
+3. Make your changes following the code style guidelines below
+4. Verify your changes pass all checks (see Testing section)
+5. Submit a pull request with a clear description of the changes
+
+## Local Development
+
+The official development environment is defined by [Nix](https://nixos.org/). While you don't need to use Nix, it's the only supported development environment.
+
+To run the site locally:
+
+```bash
+make
+```
+
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Code Style Guidelines
+
+### JavaScript and TypeScript
+
+The project uses [Biome](https://biomejs.dev/) for linting and formatting:
+
+- **Indentation**: 2 spaces
+- **Quotes**: Double quotes
+- **Semicolons**: Always required
+- **Imports**: Keep organized logically
+
+All functions and top-level constants should be documented with comments.
+
+### Nix Files
+
+Nix files are formatted with [Alejandra](https://github.com/kamadorueda/alejandra).
+
+### Documentation (MDX)
+
+- Use clear, concise language
+- Follow the existing page structure with frontmatter (`title`, `description`)
+- Use the available components (`Note`, `Important`, `CardLinks`, etc.) for callouts and navigation
+
+## Testing Requirements
+
+Before submitting a pull request, ensure your changes pass all checks:
+
+```bash
+# Build the site (verifies no build errors)
+npm run build
+
+# Run linting (fix all issues including warnings)
+npm run lint
+```
+
+The CI pipeline runs these checks automatically:
+
+- **Biome**: Lints JavaScript and TypeScript files
+- **Alejandra**: Checks Nix file formatting
+
+All checks must pass before a pull request can be merged.
+
+## License
+
+The Ghostty website is licensed under the [MIT License](https://github.com/ghostty-org/ghostty-website/blob/main/LICENSE). By contributing, you agree that your contributions will be licensed under the same license.
+
+There is no Contributor License Agreement (CLA) required.
+
+## Getting Help
+
+If you have questions about contributing:
+
+<CardLinks
+  cards={[
+    {
+      title: "GitHub Discussions",
+      description: "Ask questions and discuss contributions with the community.",
+      href: "https://github.com/ghostty-org/ghostty/discussions",
+    },
+    {
+      title: "Discord",
+      description: "Real-time chat with the community.",
+      href: "https://discord.gg/ghostty",
+    },
+  ]}
+/>
